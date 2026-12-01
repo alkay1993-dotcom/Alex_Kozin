@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Kozin</title>
+  <meta name="description" content="UX / UI / Product designer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500&display=swap&subset=cyrillic" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#05080A',
+            card: '#FFFFFF',
+            text: '#000000',
+            textSecondary: '#8B8B8B',
+            accent: '#0D69F2',
+            border: '#999999',
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+          },
+          borderRadius: {
+            'xl-custom': '30px',
+          },
+          borderWidth: {
+            '1': '1px',
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: auto !important;
+    }
+    body {
+      background-color: #05080A;
+      color: #000000;
+      font-family: 'Manrope', sans-serif;
+      margin: 0;
+    }
+    .font-accent {
+      font-family: 'Playfair Display', Georgia, serif !important;
+      font-weight: 500 !important;
+      font-style: italic !important;
+    }
+    .font-accent-light {
+      font-family: 'Playfair Display', Georgia, serif !important;
+      font-weight: 400 !important;
+      font-style: italic !important;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 bg-white border-b border-[#999999] rounded-b-[30px] mx-2 mb-[4px] max-w-[calc(100vw-16px)] px-[48px]">
+    <div class="flex items-center justify-between h-16">
+        <!-- Логотип слева -->
+        <a href="#" class="flex-shrink-0">
+          <img src="images/logo.svg" alt="Логотип" class="h-[32px]" />
+        </a>
+
+        <!-- Десктоп навигация -->
+        <nav class="hidden md:flex items-center space-x-3 ml-10">
+          <a href="#hero" class="px-4 py-2 rounded-[16px] border border-[#999999] text-text text-sm font-medium transition-colors hover:border-accent hover:text-accent">
+            Обо мне
+          </a>
+          <a href="#first-case" class="px-4 py-2 rounded-[16px] border border-[#999999] text-text text-sm font-medium transition-colors hover:border-accent hover:text-accent">
+            Портфолио
+          </a>
+          <a href="#footer" class="px-4 py-2 rounded-[16px] border border-[#999999] text-text text-sm font-medium transition-colors hover:border-accent hover:text-accent">
+            Контакты
+          </a>
+        </nav>
+
+        <!-- Мобильный бургер -->
+        <div class="md:hidden flex items-center">
+          <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-full text-text hover:bg-gray-100 focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    <!-- Мобильное меню (скрыто по умолчанию) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-[#999999]">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="#hero" class="block px-3 py-2 rounded-md text-base font-medium text-text hover:bg-gray-50">Обо мне</a>
+        <a href="#first-case" class="block px-3 py-2 rounded-md text-base font-medium text-text hover:bg-gray-50">Портфолио</a>
+        <a href="#footer" class="block px-3 py-2 rounded-md text-base font-medium text-text hover:bg-gray-50">Контакты</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero-блок -->
+  <section id="hero" class="pt-1 pb-1 px-2">
+    <!-- Подложка со скругленными углами под всем контентом hero -->
+    <div class="bg-white rounded-[30px] border border-[#999999] p-6 lg:p-10 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 h-full">
+
+        <!-- Левая колонка: фото + заголовок -->
+        <div class="lg:col-span-5 flex flex-col items-start">
+          <div class="w-full max-w-[360px] aspect-[3/4] mb-[48px] rounded-[16px] overflow-hidden">
+            <img src="images/my-photo.png" alt="Фото автора" class="w-full h-full object-cover mb-[48px]" />
+          </div>
+
+          <div class="mt-auto">
+            <h1 class="text-[44px] font-[300] leading-tight text-[#000000] mb-4">
+              Привет! Меня зовут Александр
+            </h1>
+            <h2 class="font-accent text-[44px] leading-tight text-[#000000]">
+              Я продуктовый и UX/UI дизайнер
+            </h2>
+          </div>
+        </div>
+
+        <!-- Правая колонка: изображение, хештеги, два текстовых блока -->
+        <div class="lg:col-span-7 flex flex-col items-start lg:items-start w-full">
+
+          <!-- Верхний ряд: изображение и хештеги -->
+          <div class="grid grid-cols-1 lg:grid-cols-7 gap-6 lg:gap-10 w-full">
+            <!-- Изображение (заглушка) -->
+            <img src="images/hero-gif.gif" alt="Концепция" class="lg:col-span-2 w-full aspect-[3/2] rounded-[16px] object-cover" />
+            <!-- Хештеги, выровнены по левому краю блока «Умею работать...» -->
+            <p class="lg:col-start-5 lg:col-span-3 text-[16px] font-[500] text-[#8B8B8B] tracking-wider text-left">
+              #web #mobile #b2b #b2c #b2e #FinTech #EdTech #ProductThinking #end-to-end
+            </p>
+          </div>
+
+          <!-- Два текстовых блока по горизонтали, прижаты к низу, ширина по 3 колонки из 12 -->
+          <div class="grid grid-cols-1 lg:grid-cols-7 gap-6 lg:gap-10 w-full mt-auto">
+            <div class="lg:col-span-4">
+              <p class="text-[20px] font-[500] text-[#000000] leading-relaxed">
+                Проектирую клиентские интерфейсы (B2C) и&nbsp;сложные внутренние системы (B2B, В2Е) более 5 лет.
+Самостоятельно веду задачи на&nbsp;всех этапах: от&nbsp;сбора БТ совместно с&nbsp;PO и&nbsp;РМ до&nbsp;проектирования, прототипирования и&nbsp;сопровождения разработки.
+              </p>
+            </div>
+            <div class="lg:col-start-5 lg:col-span-3">
+              <p class="text-[20px] font-[500] text-[#000000] leading-relaxed">
+                Умею работать с&nbsp;разветвленной логикой, прорабатывать крайние кейсы. Свободно владею Figma, создаю и&nbsp;развиваю UI-kit.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Блок кейса портфолио (ссылка на первую страницу кейса) -->
+  <section id="first-case" class="pt-1 pb-1 px-2">
+    <!-- Подложка со скругленными углами, как у hero-блока -->
+    <a href="case-1.html" class="block group">
+      <div class="bg-white rounded-[30px] border border-[#999999] p-6 lg:p-10 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+
+          <!-- Левая часть: текст -->
+          <div class="lg:col-span-5 flex flex-col h-full">
+            <!-- Мета-текст сверху -->
+            <p class="text-[16px] font-[500] text-[#8B8B8B] tracking-wider mb-6">
+              #B2C #MobileBanking #End-to-End #UX/UI #MVP
+            </p>
+
+            <!-- H2 + описание прижаты к низу -->
+            <div class="mt-auto space-y-4 lg:w-4/5">
+              <h2 class="text-[42px] font-[400] leading-tight text-[#000000]">
+                Магазин монет<br />
+                в&nbsp;ВТБ онлайн
+              </h2>
+              <p class="text-[20px] font-[500] text-[#000000]">
+                С нуля разработал MVP и целевую версии b2c-сценария покупки и продажи монет для приложения ВТБ Онлайн
+              </p>
+            </div>
+          </div>
+
+          <!-- Правая часть: картинка -->
+          <div class="lg:col-span-7 flex flex-col justify-end h-full overflow-hidden rounded-[20px]">
+            <img src="images/1.jpg" alt="Кейс портфолио" class="w-full h-[640px] rounded-[20px] object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+          </div>
+
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- Блок кейса портфолио (ссылка на вторую страницу кейса) -->
+  <section class="pt-1 pb-1 px-2">
+    <!-- Подложка со скругленными углами, как у hero-блока -->
+    <a href="case-2.html" class="block group">
+      <div class="bg-white rounded-[30px] border border-[#999999] p-6 lg:p-10 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+
+          <!-- Левая часть: текст -->
+          <div class="lg:col-span-5 flex flex-col h-full">
+            <!-- Мета-текст сверху -->
+            <p class="text-[16px] font-[500] text-[#8B8B8B] tracking-wider mb-6">
+              #B2C #MobileBanking #End-to-End #UX/UI #MVP
+            </p>
+
+            <!-- H2 + описание прижаты к низу -->
+            <div class="mt-auto space-y-4 lg:w-4/5">
+              <h2 class="text-[42px] font-[400] leading-tight text-[#000000]">
+                Онлайн-аренда банковских ячеек
+              </h2>
+              <p class="text-[20px] font-[500] text-[#000000]">
+                С нуля разработал MVP и целевую версии b2c-сценария покупки и продажи монет для приложения ВТБ Онлайн
+              </p>
+            </div>
+          </div>
+
+          <!-- Правая часть: картинка -->
+          <div class="lg:col-span-7 flex flex-col justify-end h-full overflow-hidden rounded-[20px]">
+            <img src="images/1.jpg" alt="Кейс портфолио" class="w-full h-[640px] rounded-[20px] object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+          </div>
+
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- Блок кейса портфолио (ссылка на третью страницу кейса) -->
+  <section class="pt-1 pb-1 px-2">
+    <!-- Подложка со скругленными углами, как у hero-блока -->
+    <a href="case-3.html" class="block group">
+      <div class="bg-white rounded-[30px] border border-[#999999] p-6 lg:p-10 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+
+          <!-- Левая часть: текст -->
+          <div class="lg:col-span-5 flex flex-col h-full">
+            <!-- Мета-текст сверху -->
+            <p class="text-[16px] font-[500] text-[#8B8B8B] tracking-wider mb-6">
+              #B2C #MobileBanking #End-to-End #UX/UI #MVP
+            </p>
+
+            <!-- H2 + описание прижаты к низу -->
+            <div class="mt-auto space-y-4 lg:w-4/5">
+              <h2 class="text-[42px] font-[400] leading-tight text-[#000000]">
+                Переводы металла между клиентами банка
+              </h2>
+              <p class="text-[20px] font-[500] text-[#000000]">
+                С нуля разработал MVP и целевую версии b2c-сценария покупки и продажи монет для приложения ВТБ Онлайн
+              </p>
+            </div>
+          </div>
+
+          <!-- Правая часть: картинка -->
+          <div class="lg:col-span-7 flex flex-col justify-end h-full overflow-hidden rounded-[20px]">
+            <img src="images/1.jpg" alt="Кейс портфолио" class="w-full h-[640px] rounded-[20px] object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+          </div>
+
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- Блок кейса портфолио (ссылка на четвертую страницу кейса) -->
+  <section class="pt-1 pb-1 px-2">
+    <!-- Подложка со скругленными углами, как у hero-блока -->
+    <a href="case-4.html" class="block group">
+      <div class="bg-white rounded-[30px] border border-[#999999] p-6 lg:p-10 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+
+          <!-- Левая часть: текст -->
+          <div class="lg:col-span-5 flex flex-col h-full">
+            <!-- Мета-текст сверху -->
+            <p class="text-[16px] font-[500] text-[#8B8B8B] tracking-wider mb-6">
+              #B2C #MobileBanking #End-to-End #UX/UI #MVP
+            </p>
+
+            <!-- H2 + описание прижаты к низу -->
+            <div class="mt-auto space-y-4 lg:w-4/5">
+              <h2 class="text-[42px] font-[400] leading-tight text-[#000000]">
+                Редизайн главного сайта Синергии и сборка UI-kit
+              </h2>
+              <p class="text-[20px] font-[500] text-[#000000]">
+                С нуля разработал MVP и целевую версии b2c-сценария покупки и продажи монет для приложения ВТБ Онлайн
+              </p>
+            </div>
+          </div>
+
+          <!-- Правая часть: картинка -->
+          <div class="lg:col-span-7 flex flex-col justify-end h-full overflow-hidden rounded-[20px]">
+            <img src="images/1.jpg" alt="Кейс портфолио" class="w-full h-[640px] rounded-[20px] object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+          </div>
+
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- Подвал -->
+  <footer id="footer" class="bg-white border-t border-[#999999] rounded-t-[30px] mx-2 mt-[4px] max-w-[calc(100vw-16px)] px-[48px] py-[36px]">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 w-full">
+
+      <!-- Логотип и должность -->
+      <div class="flex flex-col gap-2 justify-between lg:col-span-5">
+        <a href="#" class="flex-shrink-0">
+          <img src="images/logo.svg" alt="Логотип" class="h-[32px]" />
+        </a>
+        <p class="font-[500] text-[16px] leading-tight text-[#8B8B8B]">UX / UI / Product designer</p>
+      </div>
+
+      <!-- Телефон и Telegram -->
+      <div class="flex flex-col gap-4 lg:col-start-6 lg:col-span-4">
+        <a href="tel:+79778456506" class="flex items-center gap-2 text-[16px] font-[500] text-[#000000] hover:text-[#0D69F2] transition-colors">
+          <img src="images/icon_01.svg" alt="" class="w-[20px] h-[20px]" aria-hidden="true" />
+          <span>+7 977 845-65-06</span>
+        </a>
+        <a href="https://t.me/aldo_rain" class="flex items-center gap-2 text-[16px] font-[500] text-[#000000] hover:text-[#0D69F2] transition-colors">
+          <img src="images/icon_02.svg" alt="" class="w-[20px] h-[20px]" aria-hidden="true" />
+          <span>t.me/aldo_rain</span>
+        </a>
+      </div>
+
+      <!-- Email и hh.ru -->
+      <div class="flex flex-col gap-4 lg:col-start-10 lg:col-span-3">
+        <a href="mailto:al_kay93@mail.ru" class="flex items-center gap-2 text-[16px] font-[500] text-[#000000] hover:text-[#0D69F2] transition-colors">
+          <img src="images/icon_04.svg" alt="" class="w-[20px] h-[20px]" aria-hidden="true" />
+          <span>al_kay93@mail.ru</span>
+        </a>
+        <a href="https://hh.ru/resume/57a7519eff114cbcf90039ed1f6c724a4b5450" class="flex items-center gap-2 text-[16px] font-[500] text-[#000000] hover:text-[#0D69F2] transition-colors">
+          <img src="images/icon_03.svg" alt="" class="w-[20px] h-[20px]" aria-hidden="true" />
+          <span>резюме на hh.ru</span>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // Мобильное меню toggler
+    const btn = document.getElementById('mobile-menu-button')
+    const menu = document.getElementById('mobile-menu')
+    btn.addEventListener('click', () => {
+      const hidden = menu.classList.contains('hidden')
+      menu.classList.toggle('hidden')
+      btn.setAttribute('aria-expanded', hidden)
+    })
+  </script>
+
+  <!-- Кастомный плавный скролл с easeInOutCubic для якорных ссылок -->
+  <script>
+    (function() {
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      document.documentElement.style.scrollBehavior = 'auto';
+
+      const HEADER_OFFSET = 90;
+      const SCROLL_DURATION = 850;
+
+      function smoothScrollTo(targetId, duration = SCROLL_DURATION) {
+        const target = document.getElementById(targetId);
+        if (!target) return;
+
+        const start = window.pageYOffset || document.documentElement.scrollTop;
+        const targetRect = target.getBoundingClientRect();
+        const targetY = start + targetRect.top - HEADER_OFFSET;
+        const distance = targetY - start;
+        let startTime = null;
+
+        function animate(currentTime) {
+          if (!startTime) startTime = currentTime;
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = easeInOutCubic(progress);
+          window.scrollTo(0, start + distance * eased);
+
+          if (progress < 1) {
+            requestAnimationFrame(animate);
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link) return;
+
+        const href = link.getAttribute('href');
+        if (!href || href === '#' || href === '#!') return;
+
+        const targetId = href.slice(1);
+        if (!targetId) return;
+
+        e.preventDefault();
+
+        const menu = document.getElementById('mobile-menu');
+        const btn = document.getElementById('mobile-menu-button');
+        if (menu && !menu.classList.contains('hidden')) {
+          menu.classList.add('hidden');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        smoothScrollTo(targetId);
+      });
+    })();
+  </script>
+</body>
+</html>

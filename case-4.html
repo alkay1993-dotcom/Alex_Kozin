@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кейс 4 — Магазин монет в ВТБ Онлайн — Александр</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500&display=swap&subset=cyrillic" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#05080A',
+            card: '#FFFFFF',
+            text: '#000000',
+            textSecondary: '#8B8B8B',
+            accent: '#0D69F2',
+            border: '#999999',
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+          },
+          borderRadius: {
+            'xl-custom': '30px',
+          },
+          borderWidth: {
+            '1': '1px',
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: auto !important;
+    }
+    body {
+      background-color: #05080A;
+      color: #000000;
+      font-family: 'Manrope', sans-serif;
+      margin: 0;
+    }
+    .font-accent {
+      font-family: 'Playfair Display', Georgia, serif !important;
+      font-weight: 500 !important;
+      font-style: italic !important;
+    }
+    .font-accent-light {
+      font-family: 'Playfair Display', Georgia, serif !important;
+      font-weight: 400 !important;
+      font-style: italic !important;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Sticky Header (все ссылки ведут на index.html) -->
+  <header class="sticky top-0 z-50 bg-white border-b border-[#999999] rounded-b-[30px] mx-2 mb-[4px] max-w-[calc(100vw-16px)] px-[48px]">
+    <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex-shrink-0">
+          <img src="images/logo.svg" alt="Логотип" class="h-[32px]" />
+        </a>
+
+        <nav class="hidden md:flex items-center space-x-3 ml-10">
+          <a href="index.html#hero" class="px-4 py-2 rounded-[16px] border border-[#999999] text-text text-sm font-medium transition-colors hover:border-accent hover:text-accent">
+            Обо мне
+          </a>
+          <a href="index.html#first-case" class="px-4 py-2 rounded-[16px] border border-[#999999] text-text text-sm font-medium transition-colors hover:border-accent hover:text-accent">
+            Портфолио
+          </a>
+          <a href="index.html#footer" class="px-4 py-2 rounded-[16px] border border-[#999999] text-text text-sm font-medium transition-colors hover:border-accent hover:text-accent">
+            Контакты
+          </a>
+        </nav>
+
+        <div class="md:hidden flex items-center">
+          <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-full text-text hover:bg-gray-100 focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    <!-- Мобильное меню (скрыто по умолчанию) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-[#999999]">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="index.html#hero" class="block px-3 py-2 rounded-md text-base font-medium text-text hover:bg-gray-50">Обо мне</a>
+        <a href="index.html#first-case" class="block px-3 py-2 rounded-md text-base font-medium text-text hover:bg-gray-50">Портфолио</a>
+        <a href="index.html#footer" class="block px-3 py-2 rounded-md text-base font-medium text-text hover:bg-gray-50">Контакты</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Текстовые блоки под шапкой -->
+  <section class="pt-1 pb-1 px-2">
+    <!-- Подложка со скругленными углами, как на главной -->
+    <div class="p-6 lg:p-10 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+
+        <!-- Акцентный заголовок -->
+        <div class="lg:col-start-1 lg:col-span-4 mb-[48px]">
+          <h2 class="font-accent text-[44px] leading-tight text-white mb-2">
+            Кейс 4 — Магазин монет в ВТБ Онлайн
+          </h2>
+        </div>
+        <div class="lg:col-start-10 lg:col-span-3 mb-[48px]">
+          <p class="text-[16px] font-[500] text-[#8B8B8B] tracking-wider leading-relaxed lg:text-left">
+            #B2C #MobileBanking #End-to-End #UX/UI #MVP
+          </p>
+        </div>
+
+        <!-- Контекст -->
+        <div class="lg:col-start-1 lg:col-span-4">
+          <h3 class="text-[20px] font-[600] text-white mb-4">Контекст</h3>
+          <p class="text-[16px] font-[400] text-white leading-relaxed">
+            В&nbsp;банке не&nbsp;было полноценного цифрового канала продажи монет из&nbsp;драгметаллов. Клиенты могли покупать монеты только через&nbsp;отделения, а&nbsp;ассортимент был ограничен и&nbsp;плохо масштабировался. Это создавало высокий операционный барьер и&nbsp;снижало доступность продукта.
+          </p>
+        </div>
+        <!-- Цели -->
+        <div class="lg:col-start-6 lg:col-span-4">
+          <h3 class="text-[20px] font-[600] text-white mb-4">Цели</h3>
+          <ul class="list-disc list-inside text-[16px] font-[400] text-white leading-relaxed space-y-2">
+            <li>Увеличить аудиторию внедрением онлайна;</li>
+            <li>Увеличить средний чек;</li>
+            <li>Увеличить прозрачность продукта и&nbsp;возвращаемость;</li>
+            <li>Снизить операционную нагрузку на&nbsp;отделения.</li>
+          </ul>
+        </div>
+        <!-- Моя задача -->
+        <div class="lg:col-start-10 lg:col-span-3">
+          <h3 class="text-[20px] font-[600] text-white mb-4">Моя задача</h3>
+          <p class="text-[16px] font-[400] text-white leading-relaxed">
+            Создать полноценный онлайн-магазин монет внутри&nbsp;ВТБ Онлайн с&nbsp;фильтрацией и&nbsp;сортировкой, возможностью выбора способа получения, статусами заказа, аналитикой и&nbsp;последующей продажей актива клиентами.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Блоки контента: белые подложки со скругленными углами, текст + место для картинки -->
+  <section class="pt-1 pb-1 px-2">
+    <div class="bg-white rounded-[30px] border border-[#999999] p-6 lg:p-10 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+
+        <!-- Левая часть: текст -->
+        <div class="lg:col-span-5 flex flex-col h-full">
+          <p class="font-accent text-[40px] text-[#000000] tracking-wider mb-6">
+            Discovery
+          </p>
+          <div class="mt-auto space-y-[40px] lg:w-4/5">
+            <div>
+              <h2 class="font-semibold text-[24px] leading-tight text-[#000000] mb-4">
+                Бизнес- и технические ограничения
+              </h2>
+              <p class="text-[16px] font-[400] text-[#000000]">
+                Узнал у&nbsp;РО, что&nbsp;в&nbsp;MVP будем продавать только золотые инвестиционные монеты, а&nbsp;забрать их пока будет нельзя. В&nbsp;целевой версии появятся памятные, серебряные монеты и&nbsp;самовывоз, как&nbsp;второй вариант получения.
+              </p>
+              <p class="text-[16px] font-[400] text-[#000000] mt-4">
+                Второе ограничение состояло в&nbsp;том, что&nbsp;в&nbsp;ВТБ Онлайн уже существовал магазин продуктов в&nbsp;коллаборации с&nbsp;Магнитом, поэтому наш магазин необходимо было сделать консистентным с&nbsp;ним.
+              </p>
+            </div>
+            <div>
+              <h2 class="font-semibold text-[24px] leading-tight text-[#000000] mb-4">
+                Исследования
+              </h2>
+              <p class="text-[16px] font-[400] text-[#000000]">
+                Чтобы узнать, как&nbsp;клиент думает о&nbsp;монетах как&nbsp;об&nbsp;активе, совместно с&nbsp;UX-исследователями провели 8&nbsp;глубинных интервью — с&nbsp;действующими держателями инвестиционных продуктов и&nbsp;с&nbsp;клиентами без&nbsp;опыта.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая часть: картинка -->
+        <div class="lg:col-span-7 flex flex-col justify-end h-full">
+          <div class="w-full rounded-[20px] bg-[#626262] overflow-hidden flex items-center justify-center">
+            <img src="images/1-1.png" alt="Магазин монет в ВТБ Онлайн — Discovery" class="w-full h-auto object-contain block" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Акцентная подпись между блоками -->
+  <div class="px-2">
+    <p class="font-accent text-[40px] text-white text-center py-[56px]">
+      Инсайты и UX-решения
+    </p>
+  </div>
+
+  <!-- Второй блок контента (текст слева, картинка справа) -->
+  <section class="pt-1 pb-1 px-2">
+    <div class="bg-white rounded-[30px] border border-[#999999] p-6 lg:p-10 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+
+        <!-- Правая часть: место для картинки -->
+        <div class="lg:col-span-7 flex flex-col justify-end h-full order-2 lg:order-2">
+          <div class="w-full h-[640px] rounded-[20px] border border-[#999999] bg-[#05080A] flex items-center justify-center overflow-hidden relative">
+            <span class="text-[#8B8B8B] text-[16px] font-[500]">Здесь изображение кейса</span>
+          </div>
+        </div>
+
+        <!-- Левая часть: текст -->
+        <div class="lg:col-span-5 flex flex-col h-full order-1 lg:order-1">
+          <p class="font-accent text-[40px] text-[#000000] tracking-wider mb-6">
+            Бизнес- и технические ограничения
+          </p>
+          <div class="mt-auto space-y-4 lg:w-4/5">
+            <h2 class="font-semibold text-[24px] leading-tight text-[#000000] mb-4">
+              Ограничения
+            </h2>
+            <p class="text-[16px] font-[400] text-[#000000]">
+              В денежной версии появились паевые, целевые деньги и сообщения, как второй вариант получения. Стоимостное решение должно было быть консистентным с нашим дизайном.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="bg-white border-t border-[#999999] rounded-t-[30px] mx-2 mt-[4px] max-w-[calc(100vw-16px)] px-[48px] py-[36px]">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 w-full">
+
+      <!-- Логотип и должность -->
+      <div class="flex flex-col gap-2 justify-between lg:col-span-5">
+        <a href="index.html" class="flex-shrink-0">
+          <img src="images/logo.svg" alt="Логотип" class="h-[32px]" />
+        </a>
+        <p class="font-[500] text-[16px] leading-tight text-[#8B8B8B]">UX / UI / Product designer</p>
+      </div>
+
+      <!-- Телефон и Telegram -->
+      <div class="flex flex-col gap-4 lg:col-start-6 lg:col-span-4">
+        <a href="tel:+79778456506" class="flex items-center gap-2 text-[16px] font-[500] text-[#000000] hover:text-[#0D69F2] transition-colors">
+          <img src="images/icon_01.svg" alt="" class="w-[20px] h-[20px]" aria-hidden="true" />
+          <span>+7 977 845-65-06</span>
+        </a>
+        <a href="https://t.me/aldo_rain" class="flex items-center gap-2 text-[16px] font-[500] text-[#000000] hover:text-[#0D69F2] transition-colors">
+          <img src="images/icon_02.svg" alt="" class="w-[20px] h-[20px]" aria-hidden="true" />
+          <span>t.me/aldo_rain</span>
+        </a>
+      </div>
+
+      <!-- Email и hh.ru -->
+      <div class="flex flex-col gap-4 lg:col-start-10 lg:col-span-3">
+        <a href="mailto:al_kay93@mail.ru" class="flex items-center gap-2 text-[16px] font-[500] text-[#000000] hover:text-[#0D69F2] transition-colors">
+          <img src="images/icon_04.svg" alt="" class="w-[20px] h-[20px]" aria-hidden="true" />
+          <span>al_kay93@mail.ru</span>
+        </a>
+        <a href="https://hh.ru/resume/57a7519eff114cbcf90039ed1f6c724a4b5450" class="flex items-center gap-2 text-[16px] font-[500] text-[#000000] hover:text-[#0D69F2] transition-colors">
+          <img src="images/icon_03.svg" alt="" class="w-[20px] h-[20px]" aria-hidden="true" />
+          <span>резюме на hh.ru</span>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // Мобильное меню toggler
+    const btn = document.getElementById('mobile-menu-button')
+    const menu = document.getElementById('mobile-menu')
+    btn.addEventListener('click', () => {
+      const hidden = menu.classList.contains('hidden')
+      menu.classList.toggle('hidden')
+      btn.setAttribute('aria-expanded', hidden)
+    })
+  </script>
+
+  <!-- Кастомный плавный скролл с easeInOutCubic для якорных ссылок -->
+  <script>
+    (function() {
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      document.documentElement.style.scrollBehavior = 'auto';
+
+      const HEADER_OFFSET = 90;
+      const SCROLL_DURATION = 850;
+
+      function smoothScrollTo(targetId, duration = SCROLL_DURATION) {
+        const target = document.getElementById(targetId);
+        if (!target) return;
+
+        const start = window.pageYOffset || document.documentElement.scrollTop;
+        const targetRect = target.getBoundingClientRect();
+        const targetY = start + targetRect.top - HEADER_OFFSET;
+        const distance = targetY - start;
+        let startTime = null;
+
+        function animate(currentTime) {
+          if (!startTime) startTime = currentTime;
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = easeInOutCubic(progress);
+          window.scrollTo(0, start + distance * eased);
+
+          if (progress < 1) {
+            requestAnimationFrame(animate);
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link) return;
+
+        const href = link.getAttribute('href');
+        if (!href || href === '#' || href === '#!') return;
+
+        const targetId = href.slice(1);
+        if (!targetId) return;
+
+        e.preventDefault();
+
+        const menu = document.getElementById('mobile-menu');
+        const btn = document.getElementById('mobile-menu-button');
+        if (menu && !menu.classList.contains('hidden')) {
+          menu.classList.add('hidden');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        smoothScrollTo(targetId);
+      });
+    })();
+  </script>
+</body>
+</html>
