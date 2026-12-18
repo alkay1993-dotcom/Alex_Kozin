@@ -1,0 +1,82 @@
+/*
+  From Uiverse.io by Cevorob - https://uiverse.io/Cevorob/good-wolverine-51
+  MIT License, Copyright (c) Cevorob (Cevorob)
+
+  Animated burger menu, adapted for this project (TailwindCSS + no name collisions).
+
+  ВАЖНО: внутренние размеры полосок и координаты в `.burger span` и
+  `.burger input:checked ~ span` оставлены ИЗНАЧАЛЬНЫМИ из исходника Uiverse.
+  Масштаб всей иконки меняется ТОЛЬКО через `transform: scale(0.6)` на самом
+  контейнере `.burger` (`transform-origin: center right`), чтобы и в состоянии
+  бургера, и в состоянии крестика она занимала ровно 24px.
+*/
+
+.burger {
+  position: relative;
+  width: 40px;
+  height: 30px;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+
+  /* Масштабирование всей иконки (бургер + крестик), не меняя геометрию полосок */
+  transform: scale(0.6);
+  transform-origin: center right;
+}
+
+.burger input {
+  display: none;
+}
+
+.burger span {
+  display: block;
+  position: absolute;
+  height: 4px;
+  width: 100%;
+  background: black;
+  border-radius: 9px;
+  opacity: 1;
+  left: 0;
+  transform: rotate(0deg);
+  transition: .25s ease-in-out;
+}
+
+.burger span:nth-of-type(1) {
+  top: 0px;
+  transform-origin: left center;
+}
+
+.burger span:nth-of-type(2) {
+  top: 50%;
+  transform: translateY(-50%);
+  transform-origin: left center;
+}
+
+.burger span:nth-of-type(3) {
+  top: 100%;
+  transform-origin: left center;
+  transform: translateY(-100%);
+}
+
+.burger input:checked ~ span:nth-of-type(1) {
+  transform: rotate(45deg);
+  top: 0px;
+  left: 5px;
+}
+
+.burger input:checked ~ span:nth-of-type(2) {
+  width: 0%;
+  opacity: 0;
+}
+
+.burger input:checked ~ span:nth-of-type(3) {
+  transform: rotate(-45deg);
+  top: 28px;
+  left: 5px;
+}
+
+/* При открытом мобильном меню: шапка + меню как единый белый блок (убираем нижнее скругление шапки) */
+.rounded-b-none {
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}

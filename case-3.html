@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Кейс 3 — Магазин монет в ВТБ Онлайн — Александр</title>
+  <title>Кейс 3 — Переводы металла между клиентами банка — Александр</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500&display=swap&subset=cyrillic" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
@@ -46,50 +47,78 @@
       font-family: 'Playfair Display', Georgia, serif !important;
       font-weight: 500 !important;
       font-style: italic !important;
+      line-height: 130%;
     }
     .font-accent-light {
       font-family: 'Playfair Display', Georgia, serif !important;
       font-weight: 400 !important;
       font-style: italic !important;
     }
+    .reveal-block {
+      opacity: 0;
+      transition: opacity 0.5s ease-out;
+      will-change: opacity;
+    }
+    .reveal-block.is-visible {
+      opacity: 1 !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-block {
+        opacity: 1 !important;
+        transition: none;
+      }
+    }
   </style>
+  <!-- Animated burger (Uiverse.io, Cevorob, MIT) -->
+  <link rel="stylesheet" href="burger.css" />
 </head>
 <body class="antialiased">
 
   <!-- Sticky Header (все ссылки ведут на index.html) -->
-  <header class="sticky top-0 z-50 bg-white border-b border-[#999999] rounded-b-[30px] mx-2 mb-[4px] max-w-[calc(100vw-16px)] px-[48px]">
-    <div class="flex items-center justify-between h-16">
+  <header class="sticky top-0 z-50 bg-black px-[8px] pb-[8px] pt-0 rounded-[20px] md:rounded-[38px]">
+    <div class="bg-white border-b border-[#999999] outline-[8px] outline-black rounded-b-[20px] md:rounded-b-[38px] w-full px-6 lg:px-[40px]">
+      <div class="flex items-center justify-between h-16">
         <a href="index.html" class="flex-shrink-0">
           <img src="images/logo.svg" alt="Логотип" class="h-[32px]" />
         </a>
 
         <nav class="hidden md:flex items-center space-x-3 ml-10">
-          <a href="index.html#hero" class="px-4 py-2 rounded-[16px] border border-[#999999] text-text text-sm font-medium transition-colors hover:border-accent hover:text-accent">
+          <a href="index.html#hero" class="px-4 py-2 rounded-[16px] border border-[#999999] text-text text-sm font-medium transition-colors hover:border-[#0D69F2] hover:text-[#0D69F2]">
             Обо мне
           </a>
-          <a href="index.html#first-case" class="px-4 py-2 rounded-[16px] border border-[#999999] text-text text-sm font-medium transition-colors hover:border-accent hover:text-accent">
+          <a href="index.html#first-case" class="px-4 py-2 rounded-[16px] border border-[#999999] text-text text-sm font-medium transition-colors hover:border-[#0D69F2] hover:text-[#0D69F2]">
             Портфолио
           </a>
-          <a href="index.html#footer" class="px-4 py-2 rounded-[16px] border border-[#999999] text-text text-sm font-medium transition-colors hover:border-accent hover:text-accent">
+          <a href="index.html#footer" class="px-4 py-2 rounded-[16px] border border-[#999999] text-text text-sm font-medium transition-colors hover:border-[#0D69F2] hover:text-[#0D69F2]">
             Контакты
           </a>
         </nav>
 
         <div class="md:hidden flex items-center">
-          <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-full text-text hover:bg-gray-100 focus:outline-none">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-          </button>
+          <!-- From Uiverse.io by Cevorob - https://uiverse.io/Cevorob/good-wolverine-51
+               MIT License, Copyright (c) Cevorob (Cevorob) -->
+          <label id="mobile-menu-button" class="burger rounded-full text-text hover:bg-gray-100 focus:outline-none" for="mobile-menu-checkbox" aria-label="Меню" aria-expanded="false" role="button" tabindex="0">
+            <input type="checkbox" id="mobile-menu-checkbox" />
+            <span></span>
+            <span></span>
+            <span></span>
+          </label>
         </div>
       </div>
+    </div>
 
     <!-- Мобильное меню (скрыто по умолчанию) -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-[#999999]">
-      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-        <a href="index.html#hero" class="block px-3 py-2 rounded-md text-base font-medium text-text hover:bg-gray-50">Обо мне</a>
-        <a href="index.html#first-case" class="block px-3 py-2 rounded-md text-base font-medium text-text hover:bg-gray-50">Портфолио</a>
-        <a href="index.html#footer" class="block px-3 py-2 rounded-md text-base font-medium text-text hover:bg-gray-50">Контакты</a>
+    <div id="mobile-menu" class="grid grid-rows-[0fr] opacity-0 pointer-events-none transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden absolute top-[calc(100%-8px)] left-0 right-0 z-40 py-0">
+      <div class="overflow-hidden">
+        <div class="bg-black px-[8px] pb-[8px] rounded-b-[20px]">
+          <div class="bg-white rounded-b-[22px] overflow-hidden">
+            <div class="px-6 pt-2 pb-3 mt-[12px] space-y-[24px] lg:space-y-1">
+              <a href="index.html#hero" class="block py-1 rounded-md text-base font-medium text-text hover:bg-gray-50">Обо мне</a>
+              <a href="index.html#first-case" class="block py-1 rounded-md text-base font-medium text-text hover:bg-gray-50">Портфолио</a>
+              <a href="index.html#footer" class="block py-1 rounded-md text-base font-medium text-text hover:bg-gray-50">Контакты</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -98,15 +127,18 @@
   <section class="pt-1 pb-1 px-2">
     <!-- Подложка со скругленными углами, как на главной -->
     <div class="p-6 lg:p-10 relative">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-6 lg:gap-y-12 items-start">
 
         <!-- Акцентный заголовок -->
         <div class="lg:col-start-1 lg:col-span-4 mb-[48px]">
+          <p class="lg:hidden text-[16px] font-[500] text-[#8B8B8B] tracking-wider leading-relaxed mb-3">
+            #B2C #MobileBanking #End-to-End #UX/UI #MVP
+          </p>
           <h2 class="font-accent text-[44px] leading-tight text-white mb-2">
-            Кейс 3 — Магазин монет в ВТБ Онлайн
+            Переводы металла между клиентами банка
           </h2>
         </div>
-        <div class="lg:col-start-10 lg:col-span-3 mb-[48px]">
+        <div class="hidden lg:block lg:col-start-10 lg:col-span-3 mb-[48px]">
           <p class="text-[16px] font-[500] text-[#8B8B8B] tracking-wider leading-relaxed lg:text-left">
             #B2C #MobileBanking #End-to-End #UX/UI #MVP
           </p>
@@ -116,24 +148,24 @@
         <div class="lg:col-start-1 lg:col-span-4">
           <h3 class="text-[20px] font-[600] text-white mb-4">Контекст</h3>
           <p class="text-[16px] font-[400] text-white leading-relaxed">
-            В&nbsp;банке не&nbsp;было полноценного цифрового канала продажи монет из&nbsp;драгметаллов. Клиенты могли покупать монеты только через&nbsp;отделения, а&nbsp;ассортимент был ограничен и&nbsp;плохо масштабировался. Это создавало высокий операционный барьер и&nbsp;снижало доступность продукта.
+            Для&nbsp;передачи актива пользователям приходилось обращаться в&nbsp;отделение банка. Это&nbsp;затягивало процесс, вело к&nbsp;оттоку клиентов и&nbsp;дополнительно нагружало сотрудников.
           </p>
         </div>
         <!-- Цели -->
-        <div class="lg:col-start-6 lg:col-span-4">
+        <div class="lg:col-start-7 lg:col-span-3">
           <h3 class="text-[20px] font-[600] text-white mb-4">Цели</h3>
           <ul class="list-disc list-inside text-[16px] font-[400] text-white leading-relaxed space-y-2">
-            <li>Увеличить аудиторию внедрением онлайна;</li>
-            <li>Увеличить средний чек;</li>
-            <li>Увеличить прозрачность продукта и&nbsp;возвращаемость;</li>
-            <li>Снизить операционную нагрузку на&nbsp;отделения.</li>
+            <li>Остановить отток клиентов при&nbsp;переводах;</li>
+            <li>Снять зависимость от&nbsp;офлайна;</li>
+            <li>Снизить операционную нагрузку;</li>
+            <li>Обеспечить безопасное выполнение операции.</li>
           </ul>
         </div>
         <!-- Моя задача -->
         <div class="lg:col-start-10 lg:col-span-3">
           <h3 class="text-[20px] font-[600] text-white mb-4">Моя задача</h3>
           <p class="text-[16px] font-[400] text-white leading-relaxed">
-            Создать полноценный онлайн-магазин монет внутри&nbsp;ВТБ Онлайн с&nbsp;фильтрацией и&nbsp;сортировкой, возможностью выбора способа получения, статусами заказа, аналитикой и&nbsp;последующей продажей актива клиентами.
+            Спроектировать новый цифровой сценарий перевода, который учитывал&nbsp;бы особенности банковского учета драгоценных металлов, требования безопасности и&nbsp;различные ограничения по&nbsp;операциям.
           </p>
         </div>
 
@@ -142,42 +174,140 @@
   </section>
 
   <!-- Блоки контента: белые подложки со скругленными углами, текст + место для картинки -->
-  <section class="pt-1 pb-1 px-2">
-    <div class="bg-white rounded-[30px] border border-[#999999] p-6 lg:p-10 relative">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+  <section class="reveal-block pt-1 pb-1 px-2">
+    <div class="bg-white rounded-[30px] border border-[#999999] p-6 lg:p-10 relative lg:min-h-[680px]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-6 lg:gap-y-12 items-start">
 
         <!-- Левая часть: текст -->
         <div class="lg:col-span-5 flex flex-col h-full">
-          <p class="font-accent text-[40px] text-[#000000] tracking-wider mb-6">
+          <p class="font-accent text-[40px] text-[#000000] tracking-wider mb-[40px] lg:mb-[80px]">
             Discovery
           </p>
-          <div class="mt-auto space-y-[40px] lg:w-4/5">
+          <div class="mt-auto space-y-6 lg:space-y-10 lg:w-full">
             <div>
               <h2 class="font-semibold text-[24px] leading-tight text-[#000000] mb-4">
-                Бизнес- и технические ограничения
+                Исследование
               </h2>
               <p class="text-[16px] font-[400] text-[#000000]">
-                Узнал у&nbsp;РО, что&nbsp;в&nbsp;MVP будем продавать только золотые инвестиционные монеты, а&nbsp;забрать их пока будет нельзя. В&nbsp;целевой версии появятся памятные, серебряные монеты и&nbsp;самовывоз, как&nbsp;второй вариант получения.
-              </p>
-              <p class="text-[16px] font-[400] text-[#000000] mt-4">
-                Второе ограничение состояло в&nbsp;том, что&nbsp;в&nbsp;ВТБ Онлайн уже существовал магазин продуктов в&nbsp;коллаборации с&nbsp;Магнитом, поэтому наш магазин необходимо было сделать консистентным с&nbsp;ним.
+                Уточнил у&nbsp;PO и&nbsp;аналитика обязательные шаги, ограничения, бизнес-правила, проверки и&nbsp;состояния, которые должны быть учтены в&nbsp;сценарии.
               </p>
             </div>
             <div>
               <h2 class="font-semibold text-[24px] leading-tight text-[#000000] mb-4">
-                Исследования
+                Выявленные UX-барьеры
+              </h2>
+              <ul class="list-disc list-inside text-[16px] font-[400] text-[#000000] leading-relaxed space-y-2">
+                <li>Операция возможна исключительно по&nbsp;20-значному номеру счета ОМС получателя. Т.к. его невозможно запомнить, его копируют из&nbsp;буфера или&nbsp;вводят вручную. Это&nbsp;создает критический риск ошибки в&nbsp;цифрах и&nbsp;отправки драгметалла чужому лицу;</li>
+                <li>Интерфейс обязан на&nbsp;лету валидировать длину и&nbsp;маску счета, а&nbsp;на&nbsp;этапе проверки&nbsp;— выводить ФИО получателя.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая часть: картинка -->
+        <div class="lg:col-start-7 lg:col-span-6 flex flex-col justify-end h-full self-start">
+          <div class="relative w-full h-auto lg:h-full lg:min-h-[600px] lg:self-start rounded-[16px] md:rounded-[30px] bg-[#626262] overflow-hidden p-4 lg:p-[40px] lg:flex lg:items-center lg:justify-center">
+            <img src="images/3-1.png?v=202612071420" alt="Переводы металла между клиентами банка — Discovery" class="w-full h-auto block lg:w-full lg:h-auto lg:object-contain" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Дубль секции Дизайн-процесс -->
+  <section class="reveal-block pt-1 pb-1 px-2">
+    <div class="bg-white rounded-[30px] border border-[#999999] p-6 lg:p-10 relative lg:min-h-[680px]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-6 lg:gap-y-12 items-start">
+
+        <!-- Левая часть: текст -->
+        <div class="lg:col-span-5 flex flex-col h-full">
+          <p class="font-accent text-[40px] text-[#000000] tracking-wider mb-[40px] lg:mb-[80px]">
+            Дизайн-процесс
+          </p>
+          <div class="mt-auto space-y-6 lg:space-y-10 lg:w-full">
+            <div>
+              <h2 class="font-semibold text-[24px] leading-tight text-[#000000] mb-4">
+                Проектирование UX/UI
               </h2>
               <p class="text-[16px] font-[400] text-[#000000]">
-                Чтобы узнать, как&nbsp;клиент думает о&nbsp;монетах как&nbsp;об&nbsp;активе, совместно с&nbsp;UX-исследователями провели 8&nbsp;глубинных интервью — с&nbsp;действующими держателями инвестиционных продуктов и&nbsp;с&nbsp;клиентами без&nbsp;опыта.
+                Проанализировав различные транзакции в&nbsp;смежных продуктах, я&nbsp;разработал консистентный сценарий для&nbsp;металлов. Вместо одной перегруженной формы я&nbsp;спроектировал линейный пошаговый флоу, разделяющий ввод реквизитов, выбор параметров и&nbsp;финальный контроль.
+              </p>
+            </div>
+            <div>
+              <h2 class="font-semibold text-[24px] leading-tight text-[#000000] mb-4">
+                Внедренные UX-решения
+              </h2>
+              <ul class="list-disc list-inside text-[16px] font-[400] text-[#000000] leading-relaxed space-y-2">
+                <li>Добавил лоадер в&nbsp;поле ввода номера счета во&nbsp;время загрузки данных с&nbsp;бэкенда, чтобы&nbsp;снять страх зависания у&nbsp;пользователя;</li>
+                <li>Разделил пробелами маску номера счета, для&nbsp;лучшего контроля ввода частями;</li>
+                <li>Валидацию номера счета «на&nbsp;лету», чтобы&nbsp;не&nbsp;уводить пользователя вглубь сценария с&nbsp;допущенной ошибкой в&nbsp;начале;</li>
+                <li>Предусмотрел информационные дискрипшены об&nbsp;ограничениях на&nbsp;счетах;</li>
+                <li>Контекстные подсказки в&nbsp;поле ввода массы в&nbsp;зависимости от&nbsp;выбранного металла;</li>
+                <li>Автоматическое заполнение комментария основания для&nbsp;перевода шаблонным текстом для&nbsp;снятия этой задачи с&nbsp;пользователя.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая часть: картинка -->
+        <div class="lg:col-start-7 lg:col-span-6 flex flex-col justify-end h-full">
+          <div class="relative w-full h-auto lg:h-full lg:min-h-[600px] rounded-[16px] md:rounded-[30px] bg-[#626262] overflow-hidden p-4 lg:p-[40px] lg:flex lg:items-center lg:justify-center">
+            <div class="relative w-full h-auto lg:h-full">
+              <img src="images/3-2.png" alt="Магазин монет в ВТБ Онлайн — Discovery" class="w-full h-auto block lg:absolute lg:inset-0 lg:w-full lg:h-full lg:object-contain" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Секция «Крайние кейсы и тестирование» -->
+  <section class="reveal-block pt-1 pb-1 px-2">
+    <div class="bg-white rounded-[30px] border border-[#999999] p-6 lg:p-10 relative lg:min-h-[680px]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-6 lg:gap-y-12 items-start">
+
+        <!-- Левая часть: текст -->
+        <div class="lg:col-span-5 flex flex-col h-full">
+          <p class="font-accent text-[40px] text-[#000000] tracking-wider mb-[40px] lg:mb-[80px]">
+            Крайние кейсы и тестирование
+          </p>
+          <div class="mt-auto space-y-6 lg:space-y-10 lg:w-full">
+            <div class="space-y-[16px]">
+              <h2 class="font-semibold text-[24px] leading-tight text-[#000000] mb-4">
+                Проработка ошибок и состояний
+              </h2>
+              <p class="text-[16px] font-[400] text-[#000000]">
+                Совместно с&nbsp;аналитиком&nbsp;собрали все&nbsp;возможные ошибки валидации, чтобы&nbsp;пользователь получал однозначную обратную связь на&nbsp;каждом критическом этапе.
+              </p>
+              <p class="text-[16px] font-[400] text-[#000000] font-semibold last:mb-0">
+                Спроектированные состояния ошибок:
+              </p>
+              <ul class="list-disc list-inside text-[16px] font-[400] text-[#000000] leading-relaxed space-y-2 mt-2">
+                <li>Счет получателя: не&nbsp;найден или&nbsp;введен некорректно, не&nbsp;резидент РФ, несовпадение металлов получателя/отправителя, перевод себе;</li>
+                <li>Счет отправителя: полный или&nbsp;частичный арест;</li>
+                <li>Масса металла: превышение доступного остатка, введено меньше минимальной массы перевода;</li>
+                <li>Не&nbsp;указаны основание и&nbsp;комментарий к&nbsp;основанию перевода.</li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="font-semibold text-[24px] leading-tight text-[#000000] mb-4">
+                Usability-testing
+              </h2>
+              <p class="text-[16px] font-[400] text-[#000000]">
+                Чтобы проверить удачность принятых решений, я запрототипировал сценарий и на 6 респондентах проверил легкость его прохождения. Ни у одного пользователя не возникло проблем с успешным завершением операции.
               </p>
             </div>
           </div>
         </div>
 
         <!-- Правая часть: картинка -->
-        <div class="lg:col-span-7 flex flex-col justify-end h-full">
-          <div class="w-full rounded-[20px] bg-[#626262] overflow-hidden flex items-center justify-center">
-            <img src="images/1-1.png" alt="Магазин монет в ВТБ Онлайн — Discovery" class="w-full h-auto object-contain block" />
+        <div class="lg:col-start-7 lg:col-span-6 flex flex-col justify-end h-full">
+          <div class="relative w-full h-auto lg:h-full lg:min-h-[600px] rounded-[16px] md:rounded-[30px] bg-[#626262] overflow-hidden p-4 lg:p-[40px] lg:flex lg:items-center lg:justify-center">
+            <div class="relative w-full h-auto lg:h-full">
+              <img src="images/3-4.png" alt="Крайние кейсы и тестирование" class="w-full h-auto block lg:absolute lg:inset-0 lg:w-full lg:h-full lg:object-contain" />
+            </div>
           </div>
         </div>
 
@@ -185,47 +315,47 @@
     </div>
   </section>
 
-  <!-- Акцентная подпись между блоками -->
-  <div class="px-2">
-    <p class="font-accent text-[40px] text-white text-center py-[56px]">
-      Инсайты и UX-решения
-    </p>
-  </div>
+  <!-- Секция этапа проектирования UX/UI -->
+  <section class="reveal-block pt-1 pb-1 px-2">
+    <div class="bg-white rounded-[30px] border border-[#999999] p-6 lg:p-[40px] relative">
 
-  <!-- Второй блок контента (текст слева, картинка справа) -->
-  <section class="pt-1 pb-1 px-2">
-    <div class="bg-white rounded-[30px] border border-[#999999] p-6 lg:p-10 relative">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <!-- Верхняя часть: 3 колонки -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-[40px]">
 
-        <!-- Правая часть: место для картинки -->
-        <div class="lg:col-span-7 flex flex-col justify-end h-full order-2 lg:order-2">
-          <div class="w-full h-[640px] rounded-[20px] border border-[#999999] bg-[#05080A] flex items-center justify-center overflow-hidden relative">
-            <span class="text-[#8B8B8B] text-[16px] font-[500]">Здесь изображение кейса</span>
-          </div>
+        <!-- Левая колонка: заголовок -->
+        <div class="lg:col-span-5">
+          <h2 class="font-accent text-[40px] leading-tight text-[#000000]">
+            Delivery
+          </h2>
         </div>
 
-        <!-- Левая часть: текст -->
-        <div class="lg:col-span-5 flex flex-col h-full order-1 lg:order-1">
-          <p class="font-accent text-[40px] text-[#000000] tracking-wider mb-6">
-            Бизнес- и технические ограничения
+        <!-- Текст на 6-й колонке -->
+        <div class="lg:col-start-7 lg:col-span-3">
+          <p class="text-[16px] font-[400] text-[#000000] leading-relaxed">
+            После&nbsp;успешного UX-тестирования прототипа, создал исчерпывающую карту экранов Mobile/Desktop в&nbsp;светлой и&nbsp;темной темах, описал все&nbsp;логические связи и&nbsp;состояния полей, добавил шиммеры всех экранов.
           </p>
-          <div class="mt-auto space-y-4 lg:w-4/5">
-            <h2 class="font-semibold text-[24px] leading-tight text-[#000000] mb-4">
-              Ограничения
-            </h2>
-            <p class="text-[16px] font-[400] text-[#000000]">
-              В денежной версии появились паевые, целевые деньги и сообщения, как второй вариант получения. Стоимостное решение должно было быть консистентным с нашим дизайном.
-            </p>
-          </div>
+        </div>
+
+        <!-- Текст на 10-й колонке, тот же уровень, что и на 6-й -->
+        <div class="lg:col-start-10 lg:col-span-3">
+          <p class="text-[16px] font-[400] text-[#000000] leading-relaxed">
+            На&nbsp;тестовом стенде провел аудит верстки, прошел как успешный, так&nbsp;и сценарий с&nbsp;ошибками на&nbsp;разных разрешениях экрана. Результатом стал полностью готовый к&nbsp;релизу новый сценарий переводов металла между&nbsp;клиентами банка.
+          </p>
         </div>
 
       </div>
+
+      <!-- Нижняя часть: контейнер для картинки -->
+      <div class="mt-[40px] w-full h-auto rounded-[16px] md:rounded-[30px] overflow-hidden bg-[#626262] p-4 md:p-[40px]">
+        <img src="images/3-5.png?v=202612071430" alt="Проектирование UX/UI — пользовательский флоу" class="w-full h-auto block rounded-lg object-contain" />
+      </div>
+
     </div>
   </section>
 
   <!-- Подвал -->
-  <footer class="bg-white border-t border-[#999999] rounded-t-[30px] mx-2 mt-[4px] max-w-[calc(100vw-16px)] px-[48px] py-[36px]">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 w-full">
+  <footer class="reveal-block bg-white border-t border-[#999999] rounded-t-[30px] mx-2 mt-[4px] max-w-[calc(100vw-16px)] px-6 lg:px-[48px] py-6 lg:py-[36px]">
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-6 lg:gap-x-6 lg:gap-y-12 w-full">
 
       <!-- Логотип и должность -->
       <div class="flex flex-col gap-2 justify-between lg:col-span-5">
@@ -236,7 +366,7 @@
       </div>
 
       <!-- Телефон и Telegram -->
-      <div class="flex flex-col gap-4 lg:col-start-6 lg:col-span-4">
+      <div class="flex flex-col gap-4 lg:col-start-7 lg:col-span-3">
         <a href="tel:+79778456506" class="flex items-center gap-2 text-[16px] font-[500] text-[#000000] hover:text-[#0D69F2] transition-colors">
           <img src="images/icon_01.svg" alt="" class="w-[20px] h-[20px]" aria-hidden="true" />
           <span>+7 977 845-65-06</span>
@@ -263,13 +393,48 @@
   </footer>
 
   <script>
-    // Мобильное меню toggler
+    // Мобильное меню: плавное раскрытие/закрытие (синхронизация анимированного бургера)
     const btn = document.getElementById('mobile-menu-button')
     const menu = document.getElementById('mobile-menu')
-    btn.addEventListener('click', () => {
-      const hidden = menu.classList.contains('hidden')
-      menu.classList.toggle('hidden')
-      btn.setAttribute('aria-expanded', hidden)
+    const burgerInput = document.getElementById('mobile-menu-checkbox')
+    const header = document.querySelector('body > header')
+
+    function setMobileMenuOpen(open) {
+      if (!menu) return
+      btn.setAttribute('aria-expanded', String(open))
+      if (burgerInput) burgerInput.checked = open
+
+      if (open) {
+        menu.classList.remove('grid-rows-[0fr]', 'opacity-0', 'pointer-events-none')
+        menu.classList.add('grid-rows-[1fr]', 'opacity-100', 'pointer-events-auto')
+        if (header) {
+          header.classList.add('rounded-b-none')
+          const plate = header.querySelector(':scope > div')
+          if (plate) {
+            plate.style.borderBottomWidth = '0px'
+            plate.style.borderBottomLeftRadius = '0px'
+            plate.style.borderBottomRightRadius = '0px'
+          }
+        }
+      } else {
+        menu.classList.remove('grid-rows-[1fr]', 'opacity-100', 'pointer-events-auto')
+        menu.classList.add('grid-rows-[0fr]', 'opacity-0', 'pointer-events-none')
+        if (header) {
+          header.classList.remove('rounded-b-none')
+          const plate = header.querySelector(':scope > div')
+          if (plate) {
+            plate.style.borderBottomWidth = ''
+            plate.style.borderBottomLeftRadius = ''
+            plate.style.borderBottomRightRadius = ''
+          }
+        }
+      }
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.preventDefault()
+      const isOpen = menu.classList.contains('grid-rows-[1fr]')
+      setMobileMenuOpen(!isOpen)
     })
   </script>
 
@@ -323,14 +488,34 @@
         e.preventDefault();
 
         const menu = document.getElementById('mobile-menu');
-        const btn = document.getElementById('mobile-menu-button');
-        if (menu && !menu.classList.contains('hidden')) {
-          menu.classList.add('hidden');
-          if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (menu && menu.classList.contains('grid-rows-[1fr]')) {
+          setMobileMenuOpen(false);
         }
 
         smoothScrollTo(targetId);
       });
+    })();
+  </script>
+  <!-- Scroll Reveal -->
+  <script>
+    (function() {
+      const revealBlocks = document.querySelectorAll('.reveal-block');
+
+      if (!('IntersectionObserver' in window)) {
+        revealBlocks.forEach((block) => block.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.02, rootMargin: '0px 0px -40px 0px' });
+
+      revealBlocks.forEach((block) => observer.observe(block));
     })();
   </script>
 </body>
