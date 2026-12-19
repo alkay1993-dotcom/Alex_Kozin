@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Портфолио Александра — UX/UI и продуктового дизайнера: кейсы по B2C- и B2B-продуктам в финтехе и EdTech." />
   <title>Александр — UX/UI дизайнер</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -47,19 +48,48 @@
         transition: none;
       }
     }
+    /* Переносы по слогам только для акцентных заголовков на мобильных.
+       Кегль не меняется, переносы идут строго по слогам со знаком «-». */
+    @media (max-width: 767px) {
+      h2.font-accent,
+      p.font-accent {
+        -webkit-hyphens: auto !important;
+        hyphens: auto !important;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+      }
+    }
+    @media (min-width: 768px) {
+      h2.font-accent,
+      p.font-accent {
+        -webkit-hyphens: none !important;
+        hyphens: none !important;
+      }
+    }
+    /* Матовое стекло плашки шапки и мобильного меню: 90% белого + blur 8px */
+    .header-glass {
+      background-color: rgba(255, 255, 255, 0.9) !important;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    /* Шапка-капсула: при открытом мобильном меню нижние углы белой плашки прямые */
+    #header-plate.rounded-b-none {
+      border-bottom-left-radius: 0 !important;
+      border-bottom-right-radius: 0 !important;
+    }
   </style>
   <!-- Animated burger (Uiverse.io, Cevorob, MIT) -->
   <link rel="stylesheet" href="burger.css" />
 </head>
 <body class="antialiased">
 
-  <!-- Sticky Header -->
-  <header class="sticky top-0 z-50 bg-black px-[8px] pb-[8px] pt-0 rounded-[20px] md:rounded-[38px]">
-    <div class="bg-white border-b border-[#999999] outline-[8px] outline-black rounded-b-[20px] md:rounded-b-[38px] w-full px-6 lg:px-[40px]">
+  <!-- Sticky Header: плавающая капсула -->
+  <header class="sticky top-0 z-50 w-full bg-transparent p-[8px]">
+    <div id="header-plate" class="bg-white transition-colors duration-300 border-0 rounded-[20px] md:rounded-[30px] w-full px-4 md:px-[40px]">
       <div class="flex items-center justify-between h-16">
         <!-- Логотип слева -->
         <a href="#" class="flex-shrink-0">
-          <img src="images/logo.svg" alt="Логотип" class="h-[32px]" />
+          <img src="images/logo.svg" alt="Логотип" class="h-[28px]" />
         </a>
 
         <!-- Десктоп навигация -->
@@ -89,16 +119,14 @@
       </div>
     </div>
 
-    <!-- Мобильное меню (скрыто по умолчанию) -->
-    <div id="mobile-menu" class="grid grid-rows-[0fr] opacity-0 pointer-events-none transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden absolute top-[calc(100%-8px)] left-0 right-0 z-40 py-0">
+    <!-- Мобильное меню (скрыто по умолчанию): белое продолжение плашки шапки -->
+    <div id="mobile-menu" class="grid grid-rows-[0fr] opacity-0 pointer-events-none transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden absolute top-[calc(100%-8px)] left-[8px] right-[8px] z-40">
       <div class="overflow-hidden">
-        <div class="bg-black px-[8px] pb-[8px] rounded-b-[20px]">
-          <div class="bg-white rounded-b-[22px] overflow-hidden">
-            <div class="px-6 pt-2 pb-3 mt-[12px] space-y-[24px] lg:space-y-1">
-              <a href="#hero" class="block py-1 rounded-md text-base font-medium text-text hover:bg-gray-50">Обо мне</a>
-              <a href="#first-case" class="block py-1 rounded-md text-base font-medium text-text hover:bg-gray-50">Портфолио</a>
-              <a href="#footer" class="block py-1 rounded-md text-base font-medium text-text hover:bg-gray-50">Контакты</a>
-            </div>
+        <div id="mobile-menu-panel" class="bg-white rounded-b-[20px] px-4 pb-3">
+          <div class="pt-2 pb-3 space-y-[24px]">
+            <a href="#hero" class="block py-1 rounded-md text-base font-medium text-text hover:bg-gray-50">Обо мне</a>
+            <a href="#first-case" class="block py-1 rounded-md text-base font-medium text-text hover:bg-gray-50">Портфолио</a>
+            <a href="#footer" class="block py-1 rounded-md text-base font-medium text-text hover:bg-gray-50">Контакты</a>
           </div>
         </div>
       </div>
@@ -118,12 +146,12 @@
 
       <!-- Центральная часть: текстовый блок с белой подложкой (колонки 4-9) -->
       <section class="md:order-3 md:col-span-2 lg:order-2 lg:col-span-6 flex">
-        <div class="bg-white rounded-[20px] md:rounded-[30px] border border-[#999999] w-full p-6 lg:p-7 xl:p-[40px] flex flex-col justify-between lg:min-h-[602px]">
+        <div class="bg-white rounded-[20px] md:rounded-[30px] border border-[#999999] w-full p-4 lg:p-7 xl:p-[40px] flex flex-col justify-between lg:min-h-[602px]">
 
             <!-- Верхняя строка: хештеги слева, иконки инструментов справа -->
-            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-4 w-full mb-[24px] lg:mb-0 lg:pb-[8px]">
+            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-4 w-full mb-[12px] lg:mb-0 pb-[20px]">
               <p class="text-[16px] font-[500] text-[#8B8B8B] tracking-wider">
-                #FinTech #EdTech #End-to-End #ProductThinking
+                #UX/UI #Product_Designer #FinTech #EdTech
               </p>
               <div class="flex flex-wrap items-center gap-1.5">
                 <img src="images/hero_icon1.png" alt="Фигма" class="w-7 h-7 shrink-0 block" />
@@ -136,7 +164,7 @@
             </div>
 
             <!-- Крупный заголовок -->
-            <h1 class="font-accent text-[32px] lg:text-[44px] leading-tight text-[#000000] mb-[24px] lg:mb-12 xl:mb-14">
+            <h1 class="font-accent text-[32px] lg:text-[44px] leading-tight text-[#000000] mb-[40px] lg:mb-12 xl:mb-14">
               Привет! Меня зовут Александр
             </h1>
 
@@ -158,7 +186,7 @@
                   Умею работать с&nbsp;разветвленной логикой, большими массивами данных, графиками и&nbsp;аналитикой, превращая их&nbsp;в&nbsp;интуитивно понятные пользовательские сценарии.
                 </p>
                 <p class="text-[16px] font-[500] text-[#000000] leading-relaxed last:mb-0">
-                  Прорабатываю крайние кейсы и состояния. Создаю UI-kit и&nbsp;развиваю дизайн-системы. Поддерживаю порядок на&nbsp;макетах для&nbsp;последующей комфортной разработке.
+                  Прорабатываю крайние кейсы и состояния. Создаю UI-kit и&nbsp;развиваю дизайн-системы. Поддерживаю порядок на&nbsp;макетах для&nbsp;последующей комфортной разработки.
                 </p>
               </div>
             </div>
@@ -194,7 +222,7 @@
   <!-- Существующий Hero-блок (оставлен ниже) -->
   <section id="hero" class="pt-1 pb-1 px-2 hidden">
     <!-- Подложка со скругленными углами под всем контентом hero -->
-    <div class="bg-white rounded-[20px] md:rounded-[30px] border border-[#999999] p-6 lg:p-10 relative">
+    <div class="bg-white rounded-[20px] md:rounded-[30px] border border-[#999999] p-4 lg:p-10 relative">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-6 lg:gap-y-12 h-full">
 
         <!-- Левая колонка: фото + заголовок -->
@@ -203,12 +231,12 @@
             <img src="images/my-photo.png?v=202612181958" alt="Фото автора" class="w-full h-full object-cover mb-[48px]" />
           </div>
 
-          <div class="mt-auto">
+          <div class="mt-auto w-full">
             <h1 class="text-[28px] lg:text-[44px] font-[300] leading-tight text-[#000000] mb-4">
               Привет! Меня зовут Александр
             </h1>
-            <h2 class="font-accent text-[28px] lg:text-[44px] leading-tight text-[#000000]">
-              Я продуктовый и UX/UI дизайнер
+            <h2 class="font-accent hyphens-auto md:hyphens-none text-[28px] lg:text-[44px] leading-tight text-[#000000]">
+              Я про&shy;дук&shy;то&shy;вый и UX/UI ди&shy;зай&shy;нер
             </h2>
           </div>
         </div>
@@ -250,7 +278,7 @@
   <section id="first-case" class="reveal-block pt-1 pb-1 px-2">
     <!-- Подложка со скругленными углами, как у hero-блока -->
     <a href="case-1.html" class="block group">
-      <div class="bg-white rounded-[20px] md:rounded-[30px] border border-[#999999] p-6 lg:p-10 relative">
+      <div class="bg-white rounded-[20px] md:rounded-[30px] border border-[#999999] p-4 lg:p-10 relative">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-6 lg:gap-y-12">
 
           <!-- Левая часть: текст -->
@@ -263,7 +291,7 @@
             <!-- H2 + описание прижаты к низу -->
             <div class="mt-auto space-y-4 lg:w-4/5">
               <h2 class="text-[28px] lg:text-[42px] font-[400] leading-tight text-[#000000]">
-                Магазин монет в&nbsp;ВТБ онлайн
+                Магазин монет в&nbsp;банковском приложении
               </h2>
               <p class="text-[16px] font-[500] text-[#000000]">
                 С нуля разработал MVP и целевую версии b2c-сценария покупки и продажи монет для приложения ВТБ Онлайн
@@ -285,7 +313,7 @@
   <section class="reveal-block pt-1 pb-1 px-2">
     <!-- Подложка со скругленными углами, как у hero-блока -->
     <a href="case-2.html" class="block group">
-      <div class="bg-white rounded-[20px] md:rounded-[30px] border border-[#999999] p-6 lg:p-10 relative">
+      <div class="bg-white rounded-[20px] md:rounded-[30px] border border-[#999999] p-4 lg:p-10 relative">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-6 lg:gap-y-12">
 
           <!-- Левая часть: текст -->
@@ -320,7 +348,7 @@
   <section class="reveal-block pt-1 pb-1 px-2">
     <!-- Подложка со скругленными углами, как у hero-блока -->
     <a href="case-3.html" class="block group">
-      <div class="bg-white rounded-[20px] md:rounded-[30px] border border-[#999999] p-6 lg:p-10 relative">
+      <div class="bg-white rounded-[20px] md:rounded-[30px] border border-[#999999] p-4 lg:p-10 relative">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-6 lg:gap-y-12">
 
           <!-- Левая часть: текст -->
@@ -355,7 +383,7 @@
   <section class="reveal-block pt-1 pb-1 px-2">
     <!-- Подложка со скругленными углами, как у hero-блока -->
     <a href="case-4.html" class="block group">
-      <div class="bg-white rounded-[20px] md:rounded-[30px] border border-[#999999] p-6 lg:p-10 relative">
+      <div class="bg-white rounded-[20px] md:rounded-[30px] border border-[#999999] p-4 lg:p-10 relative">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-6 lg:gap-y-12">
 
           <!-- Левая часть: текст -->
@@ -387,13 +415,13 @@
   </section>
 
   <!-- Подвал -->
-  <footer id="footer" class="reveal-block bg-white border-t border-[#999999] rounded-t-[30px] mx-2 mt-[4px] max-w-[calc(100vw-16px)] px-6 lg:px-[48px] py-6 lg:py-[36px]">
+  <footer id="footer" class="reveal-block bg-white border-t border-[#999999] rounded-t-[30px] mx-2 mt-[4px] max-w-[calc(100vw-16px)] px-4 lg:px-[48px] py-4 lg:py-[36px]">
     <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-6 lg:gap-x-6 lg:gap-y-12 w-full">
 
       <!-- Логотип и должность -->
       <div class="flex flex-col gap-2 justify-between lg:col-span-5">
         <a href="#" class="flex-shrink-0">
-          <img src="images/logo.svg" alt="Логотип" class="h-[32px]" />
+          <img src="images/logo.svg" alt="Логотип" class="h-[28px]" />
         </a>
         <p class="font-[500] text-[16px] leading-tight text-[#8B8B8B]">UX / UI / Product designer</p>
       </div>
@@ -430,45 +458,63 @@
     const btn = document.getElementById('mobile-menu-button')
     const menu = document.getElementById('mobile-menu')
     const burgerInput = document.getElementById('mobile-menu-checkbox')
-    const header = document.querySelector('body > header')
+    const headerPlate = document.getElementById('header-plate')
+    const mobileMenuPanel = document.getElementById('mobile-menu-panel')
+    let isMenuOpen = false
+    let menuCloseTimer = null
+
+    // Фон шапки и мобильного меню: сплошной белый вверху страницы или при открытом меню,
+    // матовое стекло (header-glass) — на прокрученной странице с закрытым меню
+    function updateHeaderAppearance() {
+      const solidBg = isMenuOpen || menuCloseTimer !== null || window.scrollY <= 10
+      ;[headerPlate, mobileMenuPanel].forEach((el) => {
+        if (!el) return
+        if (solidBg) {
+          el.classList.add('bg-white')
+          el.classList.remove('header-glass')
+        } else {
+          el.classList.remove('bg-white')
+          el.classList.add('header-glass')
+        }
+      })
+    }
 
     function setMobileMenuOpen(open) {
       if (!menu) return
       btn.setAttribute('aria-expanded', String(open))
       if (burgerInput) burgerInput.checked = open
+      if (menuCloseTimer) {
+        clearTimeout(menuCloseTimer)
+        menuCloseTimer = null
+      }
 
       if (open) {
+        isMenuOpen = true
         menu.classList.remove('grid-rows-[0fr]', 'opacity-0', 'pointer-events-none')
         menu.classList.add('grid-rows-[1fr]', 'opacity-100', 'pointer-events-auto')
-        if (header) {
-          header.classList.add('rounded-b-none')
-          const plate = header.querySelector(':scope > div')
-          if (plate) {
-            plate.style.borderBottomWidth = '0px'
-            plate.style.borderBottomLeftRadius = '0px'
-            plate.style.borderBottomRightRadius = '0px'
-          }
-        }
+        if (headerPlate) headerPlate.classList.add('rounded-b-none')
+        updateHeaderAppearance()
       } else {
+        isMenuOpen = false
         menu.classList.remove('grid-rows-[1fr]', 'opacity-100', 'pointer-events-auto')
         menu.classList.add('grid-rows-[0fr]', 'opacity-0', 'pointer-events-none')
-        if (header) {
-          header.classList.remove('rounded-b-none')
-          const plate = header.querySelector(':scope > div')
-          if (plate) {
-            plate.style.borderBottomWidth = ''
-            plate.style.borderBottomLeftRadius = ''
-            plate.style.borderBottomRightRadius = ''
-          }
-        }
+        // Нижние скругления возвращаем сразу, без ожидания сворачивания меню
+        if (headerPlate) headerPlate.classList.remove('rounded-b-none')
+        // Общий таймер сворачивания (260ms): после закрытия меню возвращаем матовое стекло
+        menuCloseTimer = setTimeout(() => {
+          menuCloseTimer = null
+          updateHeaderAppearance()
+        }, 260)
       }
     }
 
     btn.addEventListener('click', (e) => {
       e.preventDefault()
-      const isOpen = menu.classList.contains('grid-rows-[1fr]')
-      setMobileMenuOpen(!isOpen)
+      setMobileMenuOpen(!isMenuOpen)
     })
+
+    window.addEventListener('scroll', updateHeaderAppearance, { passive: true })
+    updateHeaderAppearance()
   </script>
 
   <!-- Кастомный плавный скролл с easeInOutCubic для якорных ссылок -->
